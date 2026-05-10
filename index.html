@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>The Joyful Explorer – Notes From The Road</title>
+<meta name="description" content="A personal travel journal. Real experiences, honest reflections, and notes written while moving through the world."/>
+<meta name="keywords" content="travel journal, personal blog, travel diary, city exploration, restaurant memories"/>
+<meta property="og:title" content="The Joyful Explorer – Notes From The Road"/>
+<meta property="og:description" content="A personal travel journal. Not a guide. Just honest notes from the road."/>
+<meta property="og:type" content="website"/>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+<style>
+/* =========================================================
+   DESIGN TOKENS
+========================================================= */
+:root {
+  --cream:        #F5F0E8;
+  --parchment:    #EDE6D6;
+  --sand:         #D6C9B0;
+  --warm-white:   #FAF8F3;
+  --charcoal:     #1C1C1C;
+  --ink:          #2A2520;
+  --bark:         #4A3728;
+  --rust:         #8B4513;
+  --terracotta:   #C2714F;
+  --amber:        #D4956A;
+  --fog:          #9A9088;
+  --olive:        #6B7355;
+  --mist:         #B8B0A4;
+
+  --ff-display:   'Playfair Display', Georgia, serif;
+  --ff-serif:     'Cormorant Garamond', Georgia, serif;
+  --ff-body:      'Manrope', sans-serif;
+
+  --ease-out:     cubic-bezier(.22,1,.36,1);
+  --ease-in-out:  cubic-bezier(.76,0,.24,1);
+
+  --radius-sm:    4px;
+  --radius:       8px;
+  --radius-lg:    16px;
+  --max-w:        1240px;
+  --nav-h:        72px;
+}
+
+/* =========================================================
+   RESET
+========================================================= */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--ff-body);background:var(--warm-white);color:var(--charcoal);line-height:1.7;overflow-x:hidden}
+img{display:block;max-width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+ul{list-style:none}
+
+/* =========================================================
+   UTILITY
+========================================================= */
+.container{max-width:var(--max-w);margin:0 auto;padding:0 2rem}
+.u-tag{font-family:var(--ff-body);font-size:0.62rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(--terracotta)}
+.u-divider{width:40px;height:2px;background:var(--terracotta);margin:1.2rem 0;display:block}
+.u-divider--center{margin-left:auto;margin-right:auto}
+
+/* =========================================================
+   REVEAL ANIMATION SYSTEM
+========================================================= */
+[data-reveal]{opacity:0;transform:translateY(36px);transition:opacity 0.85s var(--ease-out),transform 0.85s var(--ease-out)}
+[data-reveal="left"]{transform:translateX(-40px)}
+[data-reveal="right"]{transform:translateX(40px)}
+[data-reveal="scale"]{transform:scale(0.94);opacity:0}
+[data-reveal].is-visible{opacity:1;transform:none}
+[data-delay="1"]{transition-delay:0.1s}
+[data-delay="2"]{transition-delay:0.2s}
+[data-delay="3"]{transition-delay:0.3s}
+[data-delay="4"]{transition-delay:0.4s}
+[data-delay="5"]{transition-delay:0.5s}
+[data-delay="6"]{transition-delay:0.6s}
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--parchment)}
+::-webkit-scrollbar-thumb{background:var(--sand);border-radius:3px}
+
+/* =========================================================
+   SELECTION
+========================================================= */
+::selection{background:var(--amber);color:#fff}
+
+/* =========================================================
+   CURSOR DOT
+========================================================= */
+.cursor{position:fixed;width:8px;height:8px;background:var(--terracotta);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .15s,width .3s,height .3s,opacity .3s;mix-blend-mode:multiply}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid var(--terracotta);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .4s var(--ease-out),width .35s,height .35s,opacity .4s;opacity:0.5}
+@media(hover:none){.cursor,.cursor-ring{display:none}}
+
+/* =========================================================
+   GRAIN TEXTURE OVERLAY
+========================================================= */
+body::before{
+  content:'';position:fixed;inset:0;z-index:9997;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23g)' opacity='0.055'/%3E%3C/svg%3E");
+  opacity:0.35;
+}
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  height:var(--nav-h);
+  transition:background .5s,box-shadow .5s;
+}
+.nav.scrolled{
+  background:rgba(245,240,232,0.96);
+  backdrop-filter:blur(12px);
+  box-shadow:0 1px 0 rgba(74,55,40,0.1);
+}
+.nav__inner{
+  display:flex;align-items:center;justify-content:space-between;
+  height:100%;max-width:var(--max-w);margin:0 auto;padding:0 2rem;
+}
+.nav__brand{display:flex;flex-direction:column;line-height:1.1;cursor:pointer}
+.nav__brand-name{font-family:var(--ff-display);font-size:1.2rem;font-weight:500;color:var(--bark);letter-spacing:0.01em;transition:color .3s}
+.nav__brand-tag{font-size:0.58rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(--fog);transition:color .3s}
+.nav.scrolled .nav__brand-name{color:var(--ink)}
+.nav__links{display:flex;align-items:center;gap:2.2rem}
+.nav__link{
+  font-size:0.68rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;
+  color:rgba(255,255,255,0.75);position:relative;padding-bottom:2px;
+  transition:color .3s;
+}
+.nav.scrolled .nav__link{color:var(--bark)}
+.nav__link::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:var(--terracotta);transform:scaleX(0);transform-origin:left;
+  transition:transform .35s var(--ease-out);
+}
+.nav__link:hover{color:var(--terracotta)}
+.nav__link:hover::after,.nav__link.active::after{transform:scaleX(1)}
+.nav__link.active{color:var(--terracotta)}
+
+.nav__cta{
+  display:flex;align-items:center;gap:0.5rem;
+  padding:0.5rem 1.2rem;
+  border:1.5px solid rgba(255,255,255,0.45);
+  border-radius:100px;
+  font-size:0.62rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;
+  color:rgba(255,255,255,0.85);
+  transition:all .35s;
+}
+.nav.scrolled .nav__cta{border-color:var(--terracotta);color:var(--terracotta)}
+.nav__cta:hover{background:var(--terracotta);border-color:var(--terracotta);color:#fff}
+
+/* Hamburger */
+.nav__hamburger{display:none;flex-direction:column;gap:5px;padding:4px;z-index:600}
+.nav__hamburger span{
+  display:block;width:26px;height:1.5px;
+  background:rgba(255,255,255,0.8);
+  transition:transform .4s var(--ease-out),opacity .3s,background .3s;
+  transform-origin:center;
+}
+.nav.scrolled .nav__hamburger span{background:var(--ink)}
+.nav__hamburger.open span:nth-child(1){transform:rotate(45deg) translate(4.5px,4.5px)}
+.nav__hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.nav__hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(4.5px,-4.5px)}
+
+/* Mobile menu */
+.mobile-menu{
+  position:fixed;inset:0;z-index:450;
+  background:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4rem;
+  transform:translateX(100%);transition:transform .55s var(--ease-out);
+}
+.mobile-menu.open{transform:translateX(0)}
+.mobile-menu a{
+  font-family:var(--ff-display);font-size:2.4rem;font-style:italic;
+  color:var(--parchment);opacity:0.85;
+  transition:opacity .3s,color .3s;
+}
+.mobile-menu a:hover{opacity:1;color:var(--amber)}
+.mobile-menu__close{
+  position:absolute;top:1.8rem;right:2rem;
+  font-size:1.4rem;color:var(--fog);
+  transition:color .3s;
+}
+.mobile-menu__close:hover{color:var(--cream)}
+
+/* =========================================================
+   HERO
+========================================================= */
+.hero{
+  position:relative;height:100vh;min-height:640px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero__bg{
+  position:absolute;inset:0;
+  animation:heroZoom 18s var(--ease-in-out) infinite alternate;
+}
+.hero__bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+@keyframes heroZoom{from{transform:scale(1.06)}to{transform:scale(1.0)}}
+.hero__overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(
+    165deg,
+    rgba(15,10,5,0.1) 0%,
+    rgba(15,10,5,0.45) 45%,
+    rgba(15,10,5,0.72) 100%
+  );
+}
+.hero__overlay2{
+  position:absolute;bottom:0;left:0;right:0;height:45%;
+  background:linear-gradient(to top,rgba(10,8,5,0.65),transparent);
+}
+.hero__content{
+  position:relative;z-index:2;text-align:center;
+  padding:0 1.5rem;max-width:900px;
+}
+.hero__eyebrow{
+  display:inline-flex;align-items:center;gap:0.7rem;
+  font-size:0.62rem;font-weight:600;letter-spacing:0.28em;text-transform:uppercase;
+  color:rgba(255,255,255,0.55);margin-bottom:2rem;
+  animation:fadeUp .9s .3s var(--ease-out) both;
+}
+.hero__eyebrow::before,.hero__eyebrow::after{content:'';width:28px;height:1px;background:rgba(255,255,255,0.3)}
+.hero__title{
+  font-family:var(--ff-display);
+  font-size:clamp(3.2rem,8vw,7.5rem);
+  font-weight:400;line-height:1.0;
+  color:#fff;letter-spacing:-0.01em;
+  margin-bottom:1.4rem;
+  animation:fadeUp 1.1s .5s var(--ease-out) both;
+}
+.hero__title em{font-style:italic;color:var(--amber)}
+.hero__tagline{
+  font-family:var(--ff-serif);font-size:clamp(1.1rem,2.5vw,1.5rem);
+  font-style:italic;color:rgba(255,255,255,0.68);
+  margin-bottom:3rem;letter-spacing:0.04em;
+  animation:fadeUp 1.1s .7s var(--ease-out) both;
+}
+.hero__actions{
+  display:flex;align-items:center;justify-content:center;gap:1.2rem;flex-wrap:wrap;
+  animation:fadeUp 1.1s .9s var(--ease-out) both;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  padding:0.85rem 2.2rem;
+  background:var(--terracotta);color:#fff;
+  border-radius:100px;
+  font-size:0.68rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;
+  transition:background .35s,transform .35s,box-shadow .35s;
+  box-shadow:0 4px 20px rgba(194,113,79,0.35);
+}
+.btn-primary:hover{background:var(--rust);transform:translateY(-2px);box-shadow:0 8px 28px rgba(139,69,19,0.4)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  padding:0.85rem 2.2rem;
+  border:1.5px solid rgba(255,255,255,0.45);color:rgba(255,255,255,0.85);
+  border-radius:100px;
+  font-size:0.68rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;
+  transition:all .35s;
+}
+.btn-ghost:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.7)}
+.hero__scroll{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:0.6rem;
+  color:rgba(255,255,255,0.4);font-size:0.56rem;letter-spacing:0.25em;text-transform:uppercase;
+  z-index:2;animation:fadeUp 1.1s 1.2s var(--ease-out) both;
+}
+.hero__scroll-line{
+  width:1px;height:48px;
+  background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,0.35));
+  animation:scrollDrop 2.4s ease-in-out infinite;
+}
+@keyframes scrollDrop{
+  0%,100%{transform:scaleY(1);opacity:0.4}
+  50%{transform:scaleY(1.2);opacity:0.9}
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(32px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Hero stats bar */
+.hero__stats{
+  position:absolute;bottom:0;left:0;right:0;z-index:3;
+  border-top:1px solid rgba(255,255,255,0.1);
+  background:rgba(15,10,5,0.4);backdrop-filter:blur(8px);
+}
+.hero__stats-inner{
+  display:flex;justify-content:center;divide-x:1px solid rgba(255,255,255,0.1);
+  max-width:var(--max-w);margin:0 auto;padding:0 2rem;
+}
+.hero__stat{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:1.2rem 1rem;border-right:1px solid rgba(255,255,255,0.1);
+  animation:fadeUp 1.1s 1.1s var(--ease-out) both;
+}
+.hero__stat:last-child{border-right:none}
+.hero__stat-num{font-family:var(--ff-display);font-size:1.6rem;font-weight:400;color:#fff;line-height:1}
+.hero__stat-label{font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-top:0.3rem}
+
+/* =========================================================
+   ABOUT SECTION
+========================================================= */
+.about{
+  padding:9rem 0 8rem;
+  background:var(--warm-white);
+  position:relative;
+}
+.about::before{
+  content:'JOURNAL';
+  position:absolute;top:4rem;right:-1rem;
+  font-family:var(--ff-display);font-size:12rem;font-weight:700;
+  color:var(--parchment);letter-spacing:-0.04em;pointer-events:none;
+  line-height:1;z-index:0;
+}
+.about__grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:6rem;align-items:center;position:relative;z-index:1;
+}
+.about__img-wrap{position:relative}
+.about__img-main{
+  width:100%;aspect-ratio:3/4;border-radius:var(--radius-lg);overflow:hidden;
+  box-shadow:0 30px 80px rgba(74,55,40,0.18);
+}
+.about__img-float{
+  position:absolute;bottom:-3rem;right:-3rem;
+  width:56%;aspect-ratio:4/3;
+  border-radius:var(--radius);overflow:hidden;
+  border:6px solid var(--warm-white);
+  box-shadow:0 20px 50px rgba(74,55,40,0.15);
+}
+.about__label{margin-bottom:1.2rem}
+.about__heading{
+  font-family:var(--ff-display);
+  font-size:clamp(2rem,3.5vw,3rem);
+  font-weight:400;line-height:1.2;
+  color:var(--ink);margin-bottom:1.8rem;
+}
+.about__heading em{font-style:italic;color:var(--terracotta)}
+.about__text{
+  font-size:1rem;color:var(--fog);line-height:1.9;
+  margin-bottom:1.2rem;font-weight:300;
+}
+.about__text strong{color:var(--ink);font-weight:500}
+.about__quote{
+  margin:2.5rem 0;
+  padding:1.8rem 2rem;
+  border-left:3px solid var(--terracotta);
+  background:var(--parchment);
+  border-radius:0 var(--radius) var(--radius) 0;
+}
+.about__quote p{
+  font-family:var(--ff-serif);font-size:1.3rem;font-style:italic;
+  color:var(--bark);line-height:1.55;
+}
+.about__values{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem}
+.about__value{
+  display:flex;align-items:flex-start;gap:0.75rem;
+  padding:1rem;background:var(--parchment);border-radius:var(--radius);
+}
+.about__value-icon{font-size:1.1rem;margin-top:0.1rem;flex-shrink:0}
+.about__value-text{font-size:0.83rem;color:var(--fog);font-weight:300;line-height:1.55}
+.about__value-text strong{display:block;font-size:0.78rem;font-weight:600;letter-spacing:0.06em;color:var(--bark);text-transform:uppercase;margin-bottom:0.2rem}
+
+/* =========================================================
+   FEATURED DESTINATIONS
+========================================================= */
+.destinations{
+  padding:8rem 0;
+  background:var(--ink);
+  position:relative;overflow:hidden;
+}
+.destinations::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.destinations__head{text-align:center;margin-bottom:5rem}
+.destinations__tag{color:var(--amber);margin-bottom:1rem}
+.destinations__heading{
+  font-family:var(--ff-display);
+  font-size:clamp(2.2rem,4vw,3.5rem);
+  font-weight:400;color:#fff;
+  line-height:1.15;
+}
+.destinations__heading em{font-style:italic;color:var(--amber)}
+.destinations__sub{
+  font-family:var(--ff-serif);font-size:1.1rem;font-style:italic;
+  color:rgba(255,255,255,0.45);margin-top:1rem;
+}
+
+.destinations__grid{
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr;
+  grid-template-rows:auto auto;
+  gap:1.2rem;
+}
+.dest-card{
+  position:relative;border-radius:var(--radius-lg);overflow:hidden;
+  cursor:pointer;
+}
+.dest-card:nth-child(1){grid-row:span 2}
+.dest-card:nth-child(1) .dest-card__img{height:680px}
+.dest-card__img{height:300px;overflow:hidden}
+.dest-card__img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .9s var(--ease-out);
+  will-change:transform;
+}
+.dest-card:hover .dest-card__img img{transform:scale(1.08)}
+.dest-card__overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(15,10,5,0.85) 0%, rgba(15,10,5,0.2) 55%, transparent 100%);
+  transition:opacity .45s;
+}
+.dest-card:hover .dest-card__overlay{opacity:0.8}
+.dest-card__body{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:1.8rem;
+}
+.dest-card__country{
+  font-size:0.58rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:0.4rem;
+}
+.dest-card__city{
+  font-family:var(--ff-display);font-size:1.8rem;font-weight:400;
+  color:#fff;line-height:1.1;margin-bottom:0.6rem;
+}
+.dest-card:nth-child(1) .dest-card__city{font-size:2.4rem}
+.dest-card__text{
+  font-size:0.83rem;color:rgba(255,255,255,0.65);
+  font-family:var(--ff-serif);font-style:italic;
+  max-height:0;overflow:hidden;
+  transition:max-height .5s var(--ease-out),opacity .4s;
+  opacity:0;line-height:1.6;
+}
+.dest-card:hover .dest-card__text{max-height:80px;opacity:1}
+.dest-card__arrow{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  font-size:0.6rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--amber);margin-top:0.8rem;
+  opacity:0;transform:translateY(6px);
+  transition:opacity .4s,transform .4s;
+}
+.dest-card:hover .dest-card__arrow{opacity:1;transform:translateY(0)}
+
+/* =========================================================
+   TRAVEL JOURNAL
+========================================================= */
+.journal{
+  padding:9rem 0 8rem;
+  background:var(--warm-white);
+}
+.journal__head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:4rem;flex-wrap:wrap;gap:1.5rem;
+}
+.journal__heading{
+  font-family:var(--ff-display);
+  font-size:clamp(2rem,3.5vw,3rem);
+  font-weight:400;color:var(--ink);line-height:1.2;
+}
+.journal__heading em{font-style:italic;color:var(--terracotta)}
+.journal__view-all{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  font-size:0.65rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--terracotta);
+  border-bottom:1px solid var(--terracotta);padding-bottom:2px;
+  transition:gap .3s;
+}
+.journal__view-all:hover{gap:0.9rem}
+
+/* Journal featured (hero row) */
+.journal__featured{
+  display:grid;grid-template-columns:1.2fr 1fr;
+  gap:1.5rem;margin-bottom:1.5rem;
+}
+.journal__featured-card{
+  position:relative;border-radius:var(--radius-lg);overflow:hidden;
+  cursor:pointer;height:480px;
+}
+.journal__featured-card .j-img{height:100%}
+.journal__featured-card .j-img img{
+  transition:transform .9s var(--ease-out);
+  will-change:transform;
+}
+.journal__featured-card:hover .j-img img{transform:scale(1.06)}
+.j-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(10,8,5,0.88) 0%,rgba(10,8,5,0.25) 60%,transparent 100%);
+}
+.j-body{position:absolute;bottom:0;left:0;right:0;padding:2rem}
+.j-meta{display:flex;align-items:center;gap:0.8rem;margin-bottom:0.6rem}
+.j-date{font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.45);font-weight:500}
+.j-dot{width:3px;height:3px;border-radius:50%;background:var(--amber);flex-shrink:0}
+.j-cat{font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--amber);font-weight:600}
+.j-title{font-family:var(--ff-display);font-size:1.7rem;font-weight:400;color:#fff;line-height:1.2;margin-bottom:0.7rem}
+.journal__featured-card:nth-child(2) .j-title{font-size:1.35rem}
+.j-excerpt{font-size:0.83rem;color:rgba(255,255,255,0.6);font-family:var(--ff-serif);font-style:italic;line-height:1.65;margin-bottom:1rem}
+.j-read{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  font-size:0.6rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--amber);transition:gap .3s;
+}
+.j-read::after{content:'→';font-size:0.75rem}
+.journal__featured-card:hover .j-read{gap:0.9rem}
+
+/* Journal grid */
+.journal__grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+}
+.j-card{
+  background:var(--warm-white);border:1px solid var(--sand);
+  border-radius:var(--radius-lg);overflow:hidden;
+  cursor:pointer;
+  transition:transform .4s var(--ease-out),box-shadow .4s;
+}
+.j-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(74,55,40,0.12)}
+.j-card__img{height:200px;overflow:hidden;position:relative}
+.j-card__img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .7s var(--ease-out);
+}
+.j-card:hover .j-card__img img{transform:scale(1.08)}
+.j-card__img-label{
+  position:absolute;bottom:0.8rem;left:0.8rem;
+  font-family:var(--ff-display);font-size:0.95rem;font-style:italic;
+  color:rgba(255,255,255,0.9);text-shadow:0 1px 8px rgba(0,0,0,0.4);
+}
+.j-card__body{padding:1.5rem 1.6rem 1.8rem}
+.j-card__meta{display:flex;align-items:center;gap:0.7rem;margin-bottom:0.6rem}
+.j-card__title{font-family:var(--ff-serif);font-size:1.18rem;font-weight:500;color:var(--ink);line-height:1.35;margin-bottom:0.5rem}
+.j-card__text{font-size:0.82rem;color:var(--fog);line-height:1.75;margin-bottom:1rem}
+.j-card__read{
+  display:inline-flex;align-items:center;gap:0.45rem;
+  font-size:0.6rem;font-weight:600;letter-spacing:0.17em;text-transform:uppercase;
+  color:var(--terracotta);transition:gap .3s;
+}
+.j-card__read::after{content:'→'}
+.j-card:hover .j-card__read{gap:0.85rem}
+
+/* =========================================================
+   RESTAURANTS & CAFES
+========================================================= */
+.restaurants{
+  padding:8rem 0;
+  background:var(--parchment);
+  position:relative;overflow:hidden;
+}
+.restaurants::after{
+  content:'';position:absolute;top:0;right:0;
+  width:40%;height:100%;
+  background:linear-gradient(to left,var(--sand),transparent);
+  pointer-events:none;
+}
+.restaurants__head{max-width:520px;margin-bottom:5rem}
+.restaurants__heading{
+  font-family:var(--ff-display);
+  font-size:clamp(2rem,3.5vw,3rem);
+  font-weight:400;color:var(--ink);line-height:1.2;
+  margin-bottom:1rem;
+}
+.restaurants__heading em{font-style:italic;color:var(--terracotta)}
+.restaurants__sub{font-size:0.95rem;color:var(--fog);font-family:var(--ff-serif);font-style:italic;line-height:1.7}
+
+.restaurants__scroll{
+  display:flex;gap:1.5rem;
+  overflow-x:auto;padding-bottom:1rem;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.restaurants__scroll::-webkit-scrollbar{display:none}
+
+.rest-card{
+  flex:0 0 340px;scroll-snap-align:start;
+  background:var(--warm-white);border-radius:var(--radius-lg);
+  overflow:hidden;cursor:pointer;
+  transition:transform .4s var(--ease-out),box-shadow .4s;
+}
+.rest-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(74,55,40,0.14)}
+.rest-card__img{height:240px;overflow:hidden;position:relative}
+.rest-card__img img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease-out)}
+.rest-card:hover .rest-card__img img{transform:scale(1.07)}
+.rest-card__badge{
+  position:absolute;top:1rem;right:1rem;
+  background:var(--terracotta);color:#fff;
+  font-size:0.58rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;
+  padding:0.3rem 0.7rem;border-radius:100px;
+}
+.rest-card__body{padding:1.6rem}
+.rest-card__city{font-size:0.6rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--amber);margin-bottom:0.4rem}
+.rest-card__name{font-family:var(--ff-serif);font-size:1.3rem;font-weight:500;color:var(--ink);margin-bottom:0.6rem;line-height:1.25}
+.rest-card__dish{font-size:0.78rem;color:var(--terracotta);font-weight:600;letter-spacing:0.05em;margin-bottom:0.7rem}
+.rest-card__note{font-size:0.83rem;color:var(--fog);line-height:1.72;font-family:var(--ff-serif);font-style:italic}
+
+/* =========================================================
+   PHOTO GALLERY
+========================================================= */
+.gallery{
+  padding:8rem 0;
+  background:var(--ink);
+}
+.gallery__head{text-align:center;margin-bottom:4rem}
+.gallery__heading{
+  font-family:var(--ff-display);
+  font-size:clamp(2rem,3.5vw,3rem);
+  font-weight:400;color:#fff;line-height:1.2;
+}
+.gallery__heading em{font-style:italic;color:var(--amber)}
+.gallery__sub{
+  font-family:var(--ff-serif);font-style:italic;
+  color:rgba(255,255,255,0.4);margin-top:0.8rem;font-size:1.05rem;
+}
+
+/* Masonry-style grid */
+.gallery__masonry{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:200px;
+  gap:10px;
+}
+.g-item{border-radius:var(--radius);overflow:hidden;cursor:pointer;position:relative}
+.g-item:nth-child(1){grid-column:span 2;grid-row:span 2}
+.g-item:nth-child(4){grid-column:span 2}
+.g-item:nth-child(7){grid-row:span 2}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out),filter .5s}
+.g-item:hover img{transform:scale(1.1);filter:brightness(1.1) saturate(1.1)}
+.g-item__overlay{
+  position:absolute;inset:0;
+  background:rgba(15,10,5,0);
+  transition:background .4s;
+  display:flex;align-items:center;justify-content:center;
+}
+.g-item:hover .g-item__overlay{background:rgba(15,10,5,0.25)}
+.g-item__icon{
+  font-size:1.5rem;color:#fff;opacity:0;
+  transform:scale(0.7);transition:opacity .35s,transform .35s;
+}
+.g-item:hover .g-item__icon{opacity:1;transform:scale(1)}
+
+/* =========================================================
+   MOMENTS / STORYTELLING
+========================================================= */
+.moments{
+  padding:9rem 0;
+  background:var(--warm-white);
+}
+.moments__grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:2rem;margin-bottom:6rem;
+}
+.moment-block{
+  padding:3.5rem;border-radius:var(--radius-lg);
+  position:relative;overflow:hidden;
+}
+.moment-block:nth-child(odd){background:var(--parchment)}
+.moment-block:nth-child(even){background:var(--ink)}
+.moment-block__num{
+  font-family:var(--ff-display);font-size:5rem;font-weight:700;
+  position:absolute;top:1.5rem;right:2rem;
+  line-height:1;
+}
+.moment-block:nth-child(odd) .moment-block__num{color:rgba(74,55,40,0.07)}
+.moment-block:nth-child(even) .moment-block__num{color:rgba(255,255,255,0.05)}
+.moment-block__tag{color:var(--terracotta);margin-bottom:1.2rem;position:relative}
+.moment-block:nth-child(even) .moment-block__tag{color:var(--amber)}
+.moment-block__title{
+  font-family:var(--ff-display);
+  font-size:1.6rem;font-weight:400;line-height:1.25;
+  margin-bottom:1rem;position:relative;
+}
+.moment-block:nth-child(odd) .moment-block__title{color:var(--ink)}
+.moment-block:nth-child(even) .moment-block__title{color:#fff}
+.moment-block__text{
+  font-size:0.9rem;line-height:1.85;position:relative;
+}
+.moment-block:nth-child(odd) .moment-block__text{color:var(--fog)}
+.moment-block:nth-child(even) .moment-block__text{color:rgba(255,255,255,0.55)}
+
+/* Quote */
+.moments__quote{
+  text-align:center;max-width:780px;margin:0 auto;
+  padding:4rem 3rem;
+  background:var(--parchment);
+  border-radius:var(--radius-lg);
+  position:relative;
+}
+.moments__quote::before{
+  content:'"';
+  font-family:var(--ff-display);font-size:8rem;
+  color:var(--sand);line-height:0.7;
+  position:absolute;top:2.5rem;left:2.5rem;
+}
+.moments__quote p{
+  font-family:var(--ff-display);font-size:clamp(1.5rem,2.5vw,2.2rem);
+  font-style:italic;font-weight:400;
+  color:var(--ink);line-height:1.45;
+  position:relative;z-index:1;
+}
+.moments__quote cite{
+  display:block;margin-top:1.5rem;
+  font-size:0.65rem;font-weight:600;letter-spacing:0.18em;
+  text-transform:uppercase;color:var(--fog);font-style:normal;
+}
+
+/* =========================================================
+   TRAVEL PATH / MAP INSPIRED
+========================================================= */
+.travelmap{
+  padding:9rem 0;
+  background:var(--ink);
+  overflow:hidden;
+  position:relative;
+}
+.travelmap__bg-text{
+  position:absolute;bottom:-3rem;left:0;right:0;
+  font-family:var(--ff-display);font-size:14vw;font-weight:700;
+  color:rgba(255,255,255,0.025);line-height:1;
+  text-align:center;pointer-events:none;white-space:nowrap;
+  letter-spacing:-0.02em;
+}
+.travelmap__head{text-align:center;margin-bottom:5rem}
+.travelmap__heading{
+  font-family:var(--ff-display);
+  font-size:clamp(2rem,3.5vw,3rem);
+  font-weight:400;color:#fff;line-height:1.2;
+}
+.travelmap__heading em{font-style:italic;color:var(--amber)}
+.travelmap__sub{
+  font-family:var(--ff-serif);font-style:italic;
+  color:rgba(255,255,255,0.4);margin-top:0.8rem;font-size:1.05rem;
+}
+
+/* Timeline path */
+.travelmap__path{position:relative;max-width:900px;margin:0 auto}
+.travelmap__line{
+  position:absolute;left:50%;top:0;bottom:0;
+  width:1px;background:rgba(255,255,255,0.08);
+  transform:translateX(-50%);
+}
+.travelmap__line::after{
+  content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background:linear-gradient(to bottom,transparent,var(--terracotta) 30%,var(--amber) 70%,transparent);
+  animation:lineDraw 3s ease-in-out infinite;
+}
+@keyframes lineDraw{
+  0%{transform:scaleY(0) translateY(0);transform-origin:top}
+  50%{transform:scaleY(1);transform-origin:top}
+  100%{transform:scaleY(0) translateY(100%);transform-origin:bottom}
+}
+
+.stop{
+  display:grid;grid-template-columns:1fr 60px 1fr;
+  align-items:start;gap:1rem;margin-bottom:4rem;
+  position:relative;
+}
+.stop:last-child{margin-bottom:0}
+.stop__content{padding:0 1rem}
+.stop:nth-child(even) .stop__content:first-child{order:3}
+.stop:nth-child(even) .stop__content:last-child{order:1}
+.stop__dot{
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;padding-top:0.2rem;
+}
+.stop__dot-inner{
+  width:14px;height:14px;border-radius:50%;
+  background:var(--terracotta);
+  border:2px solid rgba(255,255,255,0.15);
+  box-shadow:0 0 0 6px rgba(194,113,79,0.18);
+  position:relative;z-index:2;
+}
+.stop__city{
+  font-family:var(--ff-display);font-size:1.4rem;font-weight:400;
+  color:#fff;margin-bottom:0.4rem;
+}
+.stop__date{
+  font-size:0.62rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:0.7rem;
+}
+.stop__note{font-size:0.85rem;color:rgba(255,255,255,0.48);line-height:1.7;font-family:var(--ff-serif);font-style:italic}
+.stop__img{
+  border-radius:var(--radius);overflow:hidden;
+  height:160px;margin-top:0.3rem;
+}
+.stop__img img{width:100%;height:100%;object-fit:cover}
+
+/* =========================================================
+   NEWSLETTER
+========================================================= */
+.newsletter{
+  padding:8rem 0;
+  background:var(--cream);
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.newsletter::before{
+  content:'';position:absolute;
+  top:-10rem;left:-10rem;
+  width:50rem;height:50rem;
+  background:radial-gradient(circle,rgba(212,149,106,0.08),transparent 60%);
+  pointer-events:none;
+}
+.newsletter__icon{font-size:2.5rem;margin-bottom:1.5rem;display:block}
+.newsletter__heading{
+  font-family:var(--ff-display);
+  font-size:clamp(2rem,3.5vw,2.8rem);
+  font-weight:400;color:var(--ink);line-height:1.2;
+  margin-bottom:0.8rem;
+}
+.newsletter__heading em{font-style:italic;color:var(--terracotta)}
+.newsletter__sub{
+  font-family:var(--ff-serif);font-size:1.1rem;font-style:italic;
+  color:var(--fog);max-width:520px;margin:0 auto 3rem;line-height:1.65;
+}
+.newsletter__form{
+  display:flex;max-width:480px;margin:0 auto;
+  gap:0;
+  background:var(--warm-white);
+  border:1.5px solid var(--sand);
+  border-radius:100px;
+  padding:0.4rem 0.4rem 0.4rem 1.5rem;
+  transition:border-color .35s,box-shadow .35s;
+}
+.newsletter__form:focus-within{border-color:var(--terracotta);box-shadow:0 0 0 4px rgba(194,113,79,0.1)}
+.newsletter__input{
+  flex:1;border:none;background:transparent;
+  font-family:var(--ff-body);font-size:0.9rem;font-weight:300;
+  color:var(--ink);outline:none;
+}
+.newsletter__input::placeholder{color:var(--mist)}
+.newsletter__btn{
+  padding:0.7rem 1.6rem;
+  background:var(--terracotta);color:#fff;
+  border-radius:100px;
+  font-size:0.65rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;
+  transition:background .35s;flex-shrink:0;
+}
+.newsletter__btn:hover{background:var(--rust)}
+.newsletter__note{
+  font-size:0.7rem;color:var(--mist);margin-top:1rem;
+  font-style:italic;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+.footer{
+  background:var(--bark);
+  padding:5rem 0 0;
+}
+.footer__top{
+  display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;
+  gap:3rem;padding-bottom:4rem;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.footer__brand-name{
+  font-family:var(--ff-display);font-size:1.3rem;font-weight:400;
+  color:var(--cream);margin-bottom:0.4rem;
+}
+.footer__brand-tag{
+  font-size:0.6rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;
+  color:rgba(255,255,255,0.3);margin-bottom:1.4rem;display:block;
+}
+.footer__brand-text{
+  font-size:0.84rem;color:rgba(255,255,255,0.38);
+  line-height:1.8;max-width:280px;font-weight:300;
+}
+.footer__socials{display:flex;gap:0.8rem;margin-top:1.8rem}
+.footer__social{
+  width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(255,255,255,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.85rem;color:rgba(255,255,255,0.5);
+  transition:border-color .3s,color .3s,background .3s;
+}
+.footer__social:hover{border-color:var(--amber);color:var(--amber);background:rgba(212,149,106,0.08)}
+.footer__col h4{
+  font-size:0.62rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;
+  color:rgba(255,255,255,0.35);margin-bottom:1.5rem;
+}
+.footer__col ul li{margin-bottom:0.7rem}
+.footer__col ul a{
+  font-size:0.84rem;color:rgba(255,255,255,0.45);
+  transition:color .3s;font-weight:300;
+}
+.footer__col ul a:hover{color:var(--amber)}
+.footer__bottom{
+  padding:1.8rem 0;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer__copy{font-size:0.72rem;color:rgba(255,255,255,0.22);letter-spacing:0.06em}
+.footer__msg{
+  font-family:var(--ff-serif);font-style:italic;
+  font-size:0.85rem;color:rgba(255,255,255,0.18);
+}
+
+/* =========================================================
+   LIGHTBOX
+========================================================= */
+.lightbox{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(10,8,5,0.96);
+  display:none;align-items:center;justify-content:center;
+}
+.lightbox.open{display:flex}
+.lightbox__img{max-width:90vw;max-height:88vh;border-radius:var(--radius);object-fit:contain}
+.lightbox__close{
+  position:absolute;top:1.5rem;right:2rem;
+  font-size:2rem;color:rgba(255,255,255,0.55);
+  transition:color .3s;cursor:pointer;
+}
+.lightbox__close:hover{color:#fff}
+.lightbox__prev,.lightbox__next{
+  position:absolute;top:50%;transform:translateY(-50%);
+  font-size:2rem;color:rgba(255,255,255,0.4);
+  padding:1rem;transition:color .3s;cursor:pointer;
+}
+.lightbox__prev{left:1.5rem}
+.lightbox__next{right:1.5rem}
+.lightbox__prev:hover,.lightbox__next:hover{color:#fff}
+
+/* =========================================================
+   PROGRESS BAR
+========================================================= */
+.progress-bar{
+  position:fixed;top:0;left:0;height:2.5px;
+  background:linear-gradient(to right,var(--terracotta),var(--amber));
+  z-index:600;transform-origin:left;transition:width .1s linear;
+  width:0%;
+}
+
+/* =========================================================
+   BACK TO TOP
+========================================================= */
+.btt{
+  position:fixed;bottom:2.5rem;right:2.5rem;z-index:400;
+  width:46px;height:46px;border-radius:50%;
+  background:var(--terracotta);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;
+  opacity:0;transform:translateY(12px);
+  transition:opacity .4s,transform .4s,background .3s;
+  box-shadow:0 8px 24px rgba(194,113,79,0.35);
+}
+.btt.visible{opacity:1;transform:translateY(0)}
+.btt:hover{background:var(--rust)}
+
+/* =========================================================
+   LOADING SCREEN
+========================================================= */
+.loader{
+  position:fixed;inset:0;z-index:2000;
+  background:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:1.5rem;
+  transition:opacity .7s var(--ease-out),visibility .7s;
+}
+.loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader__title{
+  font-family:var(--ff-display);font-size:1.8rem;font-weight:400;
+  font-style:italic;color:var(--cream);letter-spacing:0.04em;
+}
+.loader__bar{
+  width:200px;height:1px;background:rgba(255,255,255,0.1);
+  position:relative;overflow:hidden;border-radius:1px;
+}
+.loader__bar::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to right,var(--terracotta),var(--amber));
+  transform:translateX(-100%);
+  animation:loaderFill 1.8s var(--ease-out) forwards;
+}
+@keyframes loaderFill{to{transform:translateX(0)}}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media(max-width:1024px){
+  .about__grid{grid-template-columns:1fr;gap:4rem}
+  .about__img-float{right:-1.5rem;bottom:-1.5rem}
+  .about::before{font-size:8rem;top:2rem}
+  .destinations__grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .dest-card:nth-child(1){grid-row:span 1}
+  .dest-card:nth-child(1) .dest-card__img{height:300px}
+  .journal__featured{grid-template-columns:1fr}
+  .journal__grid{grid-template-columns:repeat(2,1fr)}
+  .footer__top{grid-template-columns:1fr 1fr;gap:2rem}
+  .gallery__masonry{grid-template-columns:repeat(3,1fr)}
+  .g-item:nth-child(4){grid-column:span 1}
+}
+
+@media(max-width:768px){
+  .nav__links,.nav__cta{display:none}
+  .nav__hamburger{display:flex}
+  .hero__stats-inner{flex-wrap:wrap}
+  .hero__stat{flex:1 1 50%;border-right:none;border-bottom:1px solid rgba(255,255,255,0.08)}
+  .hero__stat:nth-child(even){border-right:none}
+  .destinations__grid{grid-template-columns:1fr}
+  .journal__grid{grid-template-columns:1fr}
+  .moments__grid{grid-template-columns:1fr}
+  .stop{grid-template-columns:1fr;gap:0.5rem}
+  .stop__dot{display:none}
+  .footer__top{grid-template-columns:1fr;gap:2rem}
+  .gallery__masonry{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
+  .g-item:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .g-item:nth-child(7){grid-row:span 1}
+  .about__img-float{display:none}
+  .travelmap__path{padding:0 1rem}
+  .newsletter__form{flex-direction:column;border-radius:var(--radius);padding:1rem}
+  .newsletter__btn{border-radius:var(--radius);padding:0.85rem}
+  .footer__bottom{flex-direction:column;text-align:center}
+}
+
+@media(max-width:480px){
+  .hero__actions{flex-direction:column;align-items:stretch;text-align:center}
+  .btn-primary,.btn-ghost{justify-content:center}
+  .gallery__masonry{grid-template-columns:1fr;grid-auto-rows:220px}
+  .g-item:nth-child(1){grid-column:span 1;grid-row:span 1}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <p class="loader__title">The Joyful Explorer</p>
+  <div class="loader__bar"></div>
+</div>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- READ PROGRESS -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- BACK TO TOP -->
+<button class="btt" id="btt" aria-label="Back to top">↑</button>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu__close" id="menuClose" aria-label="Close">✕</button>
+  <a href="#about">About</a>
+  <a href="#destinations">Destinations</a>
+  <a href="#journal">Journal</a>
+  <a href="#restaurants">Restaurants</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#moments">Moments</a>
+  <a href="#newsletter">Subscribe</a>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav" role="navigation" aria-label="Main navigation">
+  <div class="nav__inner">
+    <div class="nav__brand" onclick="scrollTo({top:0,behavior:'smooth'})">
+      <span class="nav__brand-name">The Joyful Explorer</span>
+      <span class="nav__brand-tag">Notes From The Road</span>
+    </div>
+    <div class="nav__links">
+      <a href="#about" class="nav__link">About</a>
+      <a href="#destinations" class="nav__link">Destinations</a>
+      <a href="#journal" class="nav__link">Journal</a>
+      <a href="#restaurants" class="nav__link">Restaurants</a>
+      <a href="#gallery" class="nav__link">Gallery</a>
+      <a href="#moments" class="nav__link">Moments</a>
+    </div>
+    <a href="#newsletter" class="nav__cta">Follow Along</a>
+    <button class="nav__hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═════════════════════════════════════
+     HERO
+═════════════════════════════════════ -->
+<section class="hero" id="hero" role="banner">
+  <div class="hero__bg">
+    <img
+      src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=2000&q=85&auto=format&fit=crop"
+      alt="Misty mountain road at sunrise — the open road of travel"
+      fetchpriority="high"
+    />
+  </div>
+  <div class="hero__overlay"></div>
+  <div class="hero__overlay2"></div>
+  <div class="hero__content">
+    <p class="hero__eyebrow">A Personal Travel Journal</p>
+    <h1 class="hero__title">The <em>Joyful</em><br>Explorer</h1>
+    <p class="hero__tagline">Notes From The Road</p>
+    <div class="hero__actions">
+      <a href="#journal" class="btn-primary">Read the Journal ↓</a>
+      <a href="#about" class="btn-ghost">Why This Exists</a>
+    </div>
+  </div>
+  <div class="hero__scroll">
+    <div class="hero__scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+  <div class="hero__stats">
+    <div class="hero__stats-inner">
+      <div class="hero__stat">
+        <span class="hero__stat-num">23</span>
+        <span class="hero__stat-label">Cities Visited</span>
+      </div>
+      <div class="hero__stat">
+        <span class="hero__stat-num">11</span>
+        <span class="hero__stat-label">Countries</span>
+      </div>
+      <div class="hero__stat">
+        <span class="hero__stat-num">47</span>
+        <span class="hero__stat-label">Restaurants</span>
+      </div>
+      <div class="hero__stat">
+        <span class="hero__stat-num">∞</span>
+        <span class="hero__stat-label">Memories</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════
+     ABOUT
+═════════════════════════════════════ -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about__grid">
+
+      <div class="about__img-wrap" data-reveal="left">
+        <div class="about__img-main">
+          <img
+            src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=900&q=85&auto=format&fit=crop"
+            alt="Traveller looking out over a mountain landscape"
+            loading="lazy"
+          />
+        </div>
+        <div class="about__img-float">
+          <img
+            src="https://images.unsplash.com/photo-1488085061387-422e29b40080?w=600&q=80&auto=format&fit=crop"
+            alt="Open travel journal with passport and map"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <div>
+        <p class="u-tag about__label" data-reveal data-delay="1">The Story Behind The Blog</p>
+        <span class="u-divider" data-reveal data-delay="1"></span>
+        <h2 class="about__heading" data-reveal data-delay="2">
+          I finally have the time.<br><em>So I'm going.</em>
+        </h2>
+        <p class="about__text" data-reveal data-delay="3">
+          I've reached a point in life where I finally have the time to travel more freely. This blog is a way to <strong>keep a record of where I go, what I see, and what I experience</strong> along the way.
+        </p>
+        <p class="about__text" data-reveal data-delay="3">
+          I've already found that places can blur together if I don't write them down. Istanbul and Lisbon start to feel like the same blue light. Kyoto and Chiang Mai merge into one quiet morning. <strong>This journal holds them apart.</strong>
+        </p>
+        <div class="about__quote" data-reveal data-delay="4">
+          <p>"If you're reading this, I'm glad you're here. This is not a travel guide. This is simply a personal journal — notes from the road as I go."</p>
+        </div>
+        <div class="about__values" data-reveal data-delay="5">
+          <div class="about__value">
+            <span class="about__value-icon">✍️</span>
+            <div class="about__value-text"><strong>Real Writing</strong>Honest reflections, not curated content</div>
+          </div>
+          <div class="about__value">
+            <span class="about__value-icon">📍</span>
+            <div class="about__value-text"><strong>Specific Places</strong>Cities, streets, restaurants, moments</div>
+          </div>
+          <div class="about__value">
+            <span class="about__value-icon">📸</span>
+            <div class="about__value-text"><strong>Real Photography</strong>What I actually saw, not staged</div>
+          </div>
+          <div class="about__value">
+            <span class="about__value-icon">💭</span>
+            <div class="about__value-text"><strong>Personal Thoughts</strong>Not a guide. A memory system.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════
+     DESTINATIONS
+═════════════════════════════════════ -->
+<section class="destinations" id="destinations">
+  <div class="container">
+    <div class="destinations__head">
+      <p class="u-tag destinations__tag" data-reveal>Cities Explored</p>
+      <h2 class="destinations__heading" data-reveal data-delay="1">
+        Places That Left a <em>Mark</em>
+      </h2>
+      <p class="destinations__sub" data-reveal data-delay="2">Each one a different chapter</p>
+    </div>
+    <div class="destinations__grid" data-reveal data-delay="2">
+
+      <div class="dest-card">
+        <div class="dest-card__img">
+          <img src="https://images.unsplash.com/photo-1527838832700-5059252407fa?w=900&q=80&auto=format&fit=crop" alt="Istanbul Bosphorus at dawn" loading="lazy" />
+        </div>
+        <div class="dest-card__overlay"></div>
+        <div class="dest-card__body">
+          <p class="dest-card__country">Turkey</p>
+          <h3 class="dest-card__city">Istanbul</h3>
+          <p class="dest-card__text">The Bosphorus at 6am before the city woke up. I set an alarm on a holiday. Worth every lost minute of sleep.</p>
+          <span class="dest-card__arrow">Read more →</span>
+        </div>
+      </div>
+
+      <div class="dest-card">
+        <div class="dest-card__img">
+          <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=700&q=80&auto=format&fit=crop" alt="Tokyo Japan city lights at night" loading="lazy" />
+        </div>
+        <div class="dest-card__overlay"></div>
+        <div class="dest-card__body">
+          <p class="dest-card__country">Japan</p>
+          <h3 class="dest-card__city">Tokyo</h3>
+          <p class="dest-card__text">A city of 14 million people and somehow I found total silence in a temple courtyard, listening to rain.</p>
+          <span class="dest-card__arrow">Read more →</span>
+        </div>
+      </div>
+
+      <div class="dest-card">
+        <div class="dest-card__img">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80&auto=format&fit=crop" alt="Lisbon Portugal rooftops and Alfama" loading="lazy" />
+        </div>
+        <div class="dest-card__overlay"></div>
+        <div class="dest-card__body">
+          <p class="dest-card__country">Portugal</p>
+          <h3 class="dest-card__city">Lisbon</h3>
+          <p class="dest-card__text">Yellow trams and faded azulejos. Fado drifting from a doorway at midnight. The kind of city that pulls at you.</p>
+          <span class="dest-card__arrow">Read more →</span>
+        </div>
+      </div>
+
+      <div class="dest-card">
+        <div class="dest-card__img">
+          <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=700&q=80&auto=format&fit=crop" alt="Kyoto Japan bamboo forest and temples" loading="lazy" />
+        </div>
+        <div class="dest-card__overlay"></div>
+        <div class="dest-card__body">
+          <p class="dest-card__country">Japan</p>
+          <h3 class="dest-card__city">Kyoto</h3>
+          <p class="dest-card__text">At some point I put the camera away entirely. That's when the trip really started.</p>
+          <span class="dest-card__arrow">Read more →</span>
+        </div>
+      </div>
+
+      <div class="dest-card">
+        <div class="dest-card__img">
+          <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=700&q=80&auto=format&fit=crop" alt="Petra Jordan Treasury rose-red stone" loading="lazy" />
+        </div>
+        <div class="dest-card__overlay"></div>
+        <div class="dest-card__body">
+          <p class="dest-card__country">Jordan</p>
+          <h3 class="dest-card__city">Petra</h3>
+          <p class="dest-card__text">The sandstone turned copper and then red. Four strangers watched the same light in silence. Nobody spoke.</p>
+          <span class="dest-card__arrow">Read more →</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════
+     JOURNAL
+═════════════════════════════════════ -->
+<section class="journal" id="journal">
+  <div class="container">
+    <div class="journal__head">
+      <div>
+        <p class="u-tag" data-reveal>Latest Entries</p>
+        <span class="u-divider" data-reveal data-delay="1"></span>
+        <h2 class="journal__heading" data-reveal data-delay="2">Notes From <em>The Road</em></h2>
+      </div>
+      <a href="#" class="journal__view-all" data-reveal data-delay="3">View all entries</a>
+    </div>
+
+    <!-- Featured row -->
+    <div class="journal__featured" data-reveal data-delay="1">
+      <div class="journal__featured-card">
+        <div class="j-img">
+          <img src="https://images.unsplash.com/photo-1579619658293-74c3e355f66c?w=1200&q=85&auto=format&fit=crop" alt="Jordan desert landscape Petra red rock formation" loading="lazy" />
+        </div>
+        <div class="j-overlay"></div>
+        <div class="j-body">
+          <div class="j-meta">
+            <span class="j-date">April 12, 2025</span>
+            <div class="j-dot"></div>
+            <span class="j-cat">Cities</span>
+          </div>
+          <h3 class="j-title">The colour of sandstone at 4pm in Petra</h3>
+          <p class="j-excerpt">The kind of light that makes you feel like you've walked into a painting. We arrived late and I'm glad we did.</p>
+          <span class="j-read">Read entry</span>
+        </div>
+      </div>
+      <div class="journal__featured-card">
+        <div class="j-img">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80&auto=format&fit=crop" alt="Mountain valley at golden hour atmospheric landscape" loading="lazy" />
+        </div>
+        <div class="j-overlay"></div>
+        <div class="j-body">
+          <div class="j-meta">
+            <span class="j-date">March 5, 2025</span>
+            <div class="j-dot"></div>
+            <span class="j-cat">Reflections</span>
+          </div>
+          <h3 class="j-title">How Tokyo makes silence feel like sound</h3>
+          <p class="j-excerpt">A city of 14 million and somehow I found a temple courtyard, just me and the rain on a Monday morning.</p>
+          <span class="j-read">Read entry</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="journal__grid">
+      <div class="j-card" data-reveal data-delay="1">
+        <div class="j-card__img">
+          <img src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=700&q=80&auto=format&fit=crop" alt="Porto Portugal river Douro at dusk" loading="lazy" />
+          <span class="j-card__img-label">Porto, Portugal</span>
+        </div>
+        <div class="j-card__body">
+          <div class="j-card__meta">
+            <span class="j-date">Jan 22, 2025</span>
+            <div class="j-dot" style="background:var(--sand)"></div>
+            <span class="j-cat">Restaurants</span>
+          </div>
+          <h3 class="j-card__title">That bacalao in Alfama I keep thinking about</h3>
+          <p class="j-card__text">Small place, no menu in English, ordered by pointing. Best decision I made all week.</p>
+          <span class="j-card__read">Read entry</span>
+        </div>
+      </div>
+      <div class="j-card" data-reveal data-delay="2">
+        <div class="j-card__img">
+          <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=700&q=80&auto=format&fit=crop" alt="Sunset landscape travel photography open road" loading="lazy" />
+          <span class="j-card__img-label">Bali, Indonesia</span>
+        </div>
+        <div class="j-card__body">
+          <div class="j-card__meta">
+            <span class="j-date">Oct 3, 2024</span>
+            <div class="j-dot" style="background:var(--sand)"></div>
+            <span class="j-cat">Reflections</span>
+          </div>
+          <h3 class="j-card__title">The silence between the rice terraces</h3>
+          <p class="j-card__text">There's a particular quality of green in Bali that I've never seen anywhere else.</p>
+          <span class="j-card__read">Read entry</span>
+        </div>
+      </div>
+      <div class="j-card" data-reveal data-delay="3">
+        <div class="j-card__img">
+          <img src="https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?w=700&q=80&auto=format&fit=crop" alt="Bali Indonesia temple ceremony at sunrise" loading="lazy" />
+          <span class="j-card__img-label">Vienna, Austria</span>
+        </div>
+        <div class="j-card__body">
+          <div class="j-card__meta">
+            <span class="j-date">Aug 18, 2024</span>
+            <div class="j-dot" style="background:var(--sand)"></div>
+            <span class="j-cat">Cities</span>
+          </div>
+          <h3 class="j-card__title">Rain on a temple roof and why I stopped taking photos</h3>
+          <p class="j-card__text">At some point I put the camera away. That's when the trip truly started.</p>
+          <span class="j-card__read">Read entry</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════
+     RESTAURANTS
+═════════════════════════════════════ -->
+<section class="restaurants" id="restaurants">
+  <div class="container">
+    <div class="restaurants__head" data-reveal>
+      <p class="u-tag" style="margin-bottom:1rem">Food Memories</p>
+      <span class="u-divider"></span>
+      <h2 class="restaurants__heading">Tables Worth <em>Remembering</em></h2>
+      <p class="restaurants__sub">Some meals are just food. Some meals become memories you carry for years.</p>
+    </div>
+    <div class="restaurants__scroll" data-reveal data-delay="2">
+
+      <div class="rest-card">
+        <div class="rest-card__img">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80&auto=format&fit=crop" alt="Fine dining restaurant table setting with warm light" loading="lazy" />
+          <span class="rest-card__badge">Memorable</span>
+        </div>
+        <div class="rest-card__body">
+          <p class="rest-card__city">Wadi Musa, Jordan</p>
+          <h3 class="rest-card__name">Al-Arabi Restaurant</h3>
+          <p class="rest-card__dish">Mansaf — lamb, rice, jameed yoghurt</p>
+          <p class="rest-card__note">We ate with our hands from a communal tray. The yoghurt sauce was cold and tangy. I thought about it for days afterward.</p>
+        </div>
+      </div>
+
+      <div class="rest-card">
+        <div class="rest-card__img">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=700&q=80&auto=format&fit=crop" alt="Japanese ramen bowl with rich broth and noodles" loading="lazy" />
+          <span class="rest-card__badge">Unforgettable</span>
+        </div>
+        <div class="rest-card__body">
+          <p class="rest-card__city">Tokyo, Japan</p>
+          <h3 class="rest-card__name">Fuunji Ramen</h3>
+          <p class="rest-card__dish">Tsukemen — thick dipping noodles, rich broth</p>
+          <p class="rest-card__note">No English menu. I pointed at what the person next to me ordered. Best meal in three weeks of Japan.</p>
+        </div>
+      </div>
+
+      <div class="rest-card">
+        <div class="rest-card__img">
+          <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=700&q=80&auto=format&fit=crop" alt="Vibrant food dish plate Mediterranean colour" loading="lazy" />
+          <span class="rest-card__badge">Hidden Gem</span>
+        </div>
+        <div class="rest-card__body">
+          <p class="rest-card__city">Alfama, Lisbon</p>
+          <h3 class="rest-card__name">Unnamed tile-floor place</h3>
+          <p class="rest-card__dish">Bacalao à Brás with cold white wine</p>
+          <p class="rest-card__note">No name on the door. Three plastic tables. The owner brought us extra bread without being asked. Still thinking about it.</p>
+        </div>
+      </div>
+
+      <div class="rest-card">
+        <div class="rest-card__img">
+          <img src="https://images.unsplash.com/photo-1493770348161-369560ae357d?w=700&q=80&auto=format&fit=crop" alt="Coffee and pastry at a cosy European cafe" loading="lazy" />
+          <span class="rest-card__badge">Morning Ritual</span>
+        </div>
+        <div class="rest-card__body">
+          <p class="rest-card__city">Vienna, Austria</p>
+          <h3 class="rest-card__name">Café Central</h3>
+          <p class="rest-card__dish">Melange and an Apfelstrudel</p>
+          <p class="rest-card__note">Marble pillars, vaulted ceilings, newspapers on wooden sticks. Three hours passed and I barely noticed.</p>
+        </div>
+      </div>
+
+      <div class="rest-card">
+        <div class="rest-card__img">
+          <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=700&q=80&auto=format&fit=crop" alt="Falafel street food vendor Middle East market" loading="lazy" />
+          <span class="rest-card__badge">Street Find</span>
+        </div>
+        <div class="rest-card__body">
+          <p class="rest-card__city">Near Petra Gate, Jordan</p>
+          <h3 class="rest-card__name">Unnamed street stall</h3>
+          <p class="rest-card__dish">Falafel sandwich · 1 JD</p>
+          <p class="rest-card__note">Three falafel sandwiches, eaten standing, 1 JD each. Best thing I ate all trip. I cannot tell you exactly where it was.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════
+     GALLERY
+═════════════════════════════════════ -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="gallery__head">
+      <p class="u-tag" style="color:var(--amber)" data-reveal>Photo Stories</p>
+      <h2 class="gallery__heading" data-reveal data-delay="1">Through the <em>Lens</em></h2>
+      <p class="gallery__sub" data-reveal data-delay="2">Real places. Real light. Real moments.</p>
+    </div>
+    <div class="gallery__masonry" data-reveal data-delay="2">
+      <div class="g-item" data-src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=1200&q=90">
+        <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=900&q=80&auto=format&fit=crop" alt="Open mountain road at sunrise morning mist" loading="lazy" />
+        <div class="g-item__overlay"><span class="g-item__icon">⊕</span></div>
+      </div>
+      <div class="g-item" data-src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1000&q=90">
+        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80&auto=format&fit=crop" alt="Kyoto Japan bamboo grove Arashiyama" loading="lazy" />
+        <div class="g-item__overlay"><span class="g-item__icon">⊕</span></div>
+      </div>
+      <div class="g-item" data-src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1000&q=90">
+        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&q=80&auto=format&fit=crop" alt="Golden sunset over travel landscape open road" loading="lazy" />
+        <div class="g-item__overlay"><span class="g-item__icon">⊕</span></div>
+      </div>
+      <div class="g-item" data-src="https://images.unsplash.com/photo-1527838832700-5059252407fa?w=1200&q=90">
+        <img src="https://images.unsplash.com/photo-1527838832700-5059252407fa?w=900&q=80&auto=format&fit=crop" alt="Istanbul Bosphorus bridge at blue hour" loading="lazy" />
+        <div class="g-item__overlay"><span class="g-item__icon">⊕</span></div>
+      </div>
+      <div class="g-item" data-src="https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?w=900&q=90">
+        <img src="https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?w=600&q=80&auto=format&fit=crop" alt="Bali Indonesia Tanah Lot temple ocean sunset" loading="lazy" />
+        <div class="g-item__overlay"><span class="g-item__icon">⊕</span></div>
+      </div>
+      <div class="g-item" data-src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200&q=90">
+        <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600&q=80&auto=format&fit=crop" alt="Traveller overlooking mountain lake misty morning" loading="lazy" />
+        <div class="g-item__overlay"><span class="g-item__icon">⊕</span></div>
+      </div>
+      <div class="g-item" data-src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=90">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80&auto=format&fit=crop" alt="Lisbon Miradouro rooftop view city tiles" loading="lazy" />
+        <div class="g-item__overlay"><span class="g-item__icon">⊕</span></div>
+      </div>
+      <div class="g-item" data-src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1200&q=90">
+        <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=900&q=80&auto=format&fit=crop" alt="Forest path at golden hour warm light" loading="lazy" />
+        <div class="g-item__overlay"><span class="g-item__icon">⊕</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lightbox__close" id="lightboxClose" aria-label="Close">×</button>
+  <button class="lightbox__prev" id="lightboxPrev" aria-label="Previous">‹</button>
+  <img class="lightbox__img" id="lightboxImg" src="" alt="Gallery image full size" />
+  <button class="lightbox__next" id="lightboxNext" aria-label="Next">›</button>
+</div>
+
+<!-- ═════════════════════════════════════
+     FAVOURITE MOMENTS
+═════════════════════════════════════ -->
+<section class="moments" id="moments">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:4.5rem">
+      <p class="u-tag" data-reveal>Favourite Moments</p>
+      <span class="u-divider u-divider--center" data-reveal data-delay="1"></span>
+      <h2 style="font-family:var(--ff-display);font-size:clamp(2rem,3.5vw,3rem);font-weight:400;color:var(--ink);line-height:1.2" data-reveal data-delay="2">
+        Things I Didn't Want to <em style="color:var(--terracotta);font-style:italic">Forget</em>
+      </h2>
+    </div>
+    <div class="moments__grid">
+      <div class="moment-block" data-reveal data-delay="1">
+        <span class="moment-block__num">01</span>
+        <p class="u-tag moment-block__tag">Istanbul · October 2024</p>
+        <h3 class="moment-block__title">The Bosphorus at 6am before the city woke up</h3>
+        <p class="moment-block__text">I set an alarm for the first time on a holiday. The light was grey-pink and the ferry cut through water that was completely still. A man was fishing from the bridge. He had been there all night. I have no idea if he caught anything.</p>
+      </div>
+      <div class="moment-block" data-reveal data-delay="2">
+        <span class="moment-block__num">02</span>
+        <p class="u-tag moment-block__tag">Kyoto · August 2024</p>
+        <h3 class="moment-block__title">Rain on a temple roof at Fushimi Inari</h3>
+        <p class="moment-block__text">I'd been walking for two hours when the rain started. I sat under an eave with three Japanese schoolchildren waiting for it to stop. None of us spoke. When it stopped, they bowed and left. I sat there for ten more minutes anyway.</p>
+      </div>
+      <div class="moment-block" data-reveal data-delay="3">
+        <span class="moment-block__num">03</span>
+        <p class="u-tag moment-block__tag">Petra · April 2025</p>
+        <h3 class="moment-block__title">Four strangers watching the same light</h3>
+        <p class="moment-block__text">At the upper viewpoint above the Treasury. The sun was going down. Four of us standing there — strangers — all watching. Nobody spoke. The couple on my left never looked at their phones. Neither did I. That kind of silence is rare.</p>
+      </div>
+      <div class="moment-block" data-reveal data-delay="4">
+        <span class="moment-block__num">04</span>
+        <p class="u-tag moment-block__tag">Lisbon · January 2025</p>
+        <h3 class="moment-block__title">Fado from a doorway at midnight in Alfama</h3>
+        <p class="moment-block__text">I was walking back to the apartment. A door was ajar and music was coming out. Just one woman singing and a single guitar. I stood in the street and listened for five minutes before the door swung shut. I've been trying to find the recording ever since.</p>
+      </div>
+    </div>
+    <div class="moments__quote" data-reveal data-delay="2">
+      <p>"Some posts may be detailed, others just observations from a day or a place that stood out. Either way — this is my record. These are the things I'm glad I wrote down."</p>
+      <cite>— From the first entry, somewhere between a window seat and a café table</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════
+     TRAVEL PATH / MAP
+═════════════════════════════════════ -->
+<section class="travelmap" id="travelpath">
+  <div class="container">
+    <div class="travelmap__head">
+      <p class="u-tag" style="color:var(--amber)" data-reveal>The Journey So Far</p>
+      <h2 class="travelmap__heading" data-reveal data-delay="1">Following the <em>Thread</em></h2>
+      <p class="travelmap__sub" data-reveal data-delay="2">Each city a chapter. Each road a sentence.</p>
+    </div>
+    <div class="travelmap__path">
+      <div class="travelmap__line"></div>
+
+      <div class="stop" data-reveal>
+        <div class="stop__content">
+          <p class="stop__date">June 2024</p>
+          <h3 class="stop__city">Porto, Portugal</h3>
+          <p class="stop__note">Port wine and steep cobblestoned hills. Every corner turned into a surprise. I kept getting lost on purpose.</p>
+        </div>
+        <div class="stop__dot"><div class="stop__dot-inner"></div></div>
+        <div class="stop__content">
+          <div class="stop__img">
+            <img src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=500&q=75&auto=format&fit=crop" alt="Porto Portugal Douro river at dusk warm light" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <div class="stop" data-reveal data-delay="1">
+        <div class="stop__content">
+          <div class="stop__img">
+            <img src="https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?w=500&q=75&auto=format&fit=crop" alt="Bali rice terrace green terraced fields" loading="lazy" />
+          </div>
+        </div>
+        <div class="stop__dot"><div class="stop__dot-inner"></div></div>
+        <div class="stop__content">
+          <p class="stop__date">March 2024</p>
+          <h3 class="stop__city">Bali, Indonesia</h3>
+          <p class="stop__note">The silence between the rice terraces. A particular quality of green I've never seen anywhere else. Stayed an extra four days.</p>
+        </div>
+      </div>
+
+      <div class="stop" data-reveal data-delay="2">
+        <div class="stop__content">
+          <p class="stop__date">August 2024</p>
+          <h3 class="stop__city">Kyoto, Japan</h3>
+          <p class="stop__note">I put the camera away on the second day. The temples felt wrong to photograph. I'm glad I did — I remember everything more clearly.</p>
+        </div>
+        <div class="stop__dot"><div class="stop__dot-inner"></div></div>
+        <div class="stop__content">
+          <div class="stop__img">
+            <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=500&q=75&auto=format&fit=crop" alt="Kyoto Japan bamboo grove path early morning" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <div class="stop" data-reveal data-delay="3">
+        <div class="stop__content">
+          <div class="stop__img">
+            <img src="https://images.unsplash.com/photo-1527838832700-5059252407fa?w=500&q=75&auto=format&fit=crop" alt="Istanbul Turkey Bosphorus bridge at twilight" loading="lazy" />
+          </div>
+        </div>
+        <div class="stop__dot"><div class="stop__dot-inner"></div></div>
+        <div class="stop__content">
+          <p class="stop__date">October 2024</p>
+          <h3 class="stop__city">Istanbul, Turkey</h3>
+          <p class="stop__note">The city that lives between two continents and feels like neither and both simultaneously. The Grand Bazaar at 8am before the tourists arrive.</p>
+        </div>
+      </div>
+
+      <div class="stop" data-reveal data-delay="4">
+        <div class="stop__content">
+          <p class="stop__date">April 2025</p>
+          <h3 class="stop__city">Petra, Jordan</h3>
+          <p class="stop__note">The sandstone turned copper in the late afternoon. The Siq gave it up slowly. And then all at once — the Treasury. Nothing prepares you.</p>
+        </div>
+        <div class="stop__dot"><div class="stop__dot-inner"></div></div>
+        <div class="stop__content">
+          <div class="stop__img">
+            <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=500&q=75&auto=format&fit=crop" alt="Petra Jordan Treasury facade rose red sandstone" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="travelmap__bg-text">THE ROAD</div>
+</section>
+
+<!-- ═════════════════════════════════════
+     NEWSLETTER
+═════════════════════════════════════ -->
+<section class="newsletter" id="newsletter">
+  <div class="container">
+    <span class="newsletter__icon" data-reveal>✉️</span>
+    <h2 class="newsletter__heading" data-reveal data-delay="1">
+      Follow <em>Along</em>
+    </h2>
+    <p class="newsletter__sub" data-reveal data-delay="2">
+      New entries when I write them. No schedule, no newsletters — just an email when a new city gets its page.
+    </p>
+    <div class="newsletter__form" data-reveal data-delay="3">
+      <input
+        class="newsletter__input"
+        type="email"
+        placeholder="your@email.com"
+        aria-label="Your email address"
+      />
+      <button class="newsletter__btn" type="button">Follow</button>
+    </div>
+    <p class="newsletter__note" data-reveal data-delay="4">
+      No spam. No frequency. Just the occasional entry from somewhere new.
+    </p>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════
+     FOOTER
+═════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <p class="footer__brand-name" style="font-family:var(--ff-display)">The Joyful Explorer</p>
+        <span class="footer__brand-tag">Notes From The Road</span>
+        <p class="footer__brand-text">A personal record of places visited, meals remembered, and mornings that felt worth writing down. Not a guide. Not a business. Just a journal.</p>
+        <div class="footer__socials">
+          <a href="#" class="footer__social" aria-label="Instagram">𝕚</a>
+          <a href="#" class="footer__social" aria-label="Twitter/X">𝕏</a>
+          <a href="#" class="footer__social" aria-label="Pinterest">𝕡</a>
+          <a href="#" class="footer__social" aria-label="RSS">◎</a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#journal">Journal</a></li>
+          <li><a href="#restaurants">Restaurants</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#moments">Moments</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Recent Entries</h4>
+        <ul>
+          <li><a href="#">Petra, Jordan — April 2025</a></li>
+          <li><a href="#">Tokyo, Japan — March 2025</a></li>
+          <li><a href="#">Lisbon, Portugal — Jan 2025</a></li>
+          <li><a href="#">Istanbul, Turkey — Oct 2024</a></li>
+          <li><a href="#">Kyoto, Japan — Aug 2024</a></li>
+          <li><a href="#">Porto, Portugal — Jun 2024</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#">Cities</a></li>
+          <li><a href="#">Restaurants</a></li>
+          <li><a href="#">Reflections</a></li>
+          <li><a href="#">Photography</a></li>
+          <li><a href="#">Moments</a></li>
+          <li><a href="#">Archive</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2025 The Joyful Explorer — Personal journal, no affiliation or sponsorship||Designed by MD Shahadat</p>
+      <p class="footer__msg">"If you're reading this, I'm glad you're here."</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═════════════════════════════════════
+     JAVASCRIPT
+═════════════════════════════════════ -->
+<script>
+/* =============================================
+   LOADER
+============================================= */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 1900);
+});
+
+/* =============================================
+   CUSTOM CURSOR
+============================================= */
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top  = my + 'px';
+});
+
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a,button,.j-card,.rest-card,.dest-card,.g-item').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '14px';
+    cursor.style.height = '14px';
+    ring.style.width = '56px';
+    ring.style.height = '56px';
+    ring.style.opacity = '0.35';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '8px';
+    cursor.style.height = '8px';
+    ring.style.width = '36px';
+    ring.style.height = '36px';
+    ring.style.opacity = '0.5';
+  });
+});
+
+/* =============================================
+   NAVIGATION SCROLL STATE
+============================================= */
+const nav = document.getElementById('mainNav');
+const progressBar = document.getElementById('progressBar');
+const btt = document.getElementById('btt');
+
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+
+  // Nav scroll state
+  nav.classList.toggle('scrolled', scrollY > 80);
+
+  // Progress bar
+  progressBar.style.width = (scrollY / docH * 100) + '%';
+
+  // Back to top
+  btt.classList.toggle('visible', scrollY > 600);
+
+  // Active nav links
+  const sections = ['hero','about','destinations','journal','restaurants','gallery','moments','travelpath','newsletter'];
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && scrollY >= el.offsetTop - 140) current = id;
+  });
+  document.querySelectorAll('.nav__link').forEach(a => {
+    const href = a.getAttribute('href')?.replace('#','');
+    a.classList.toggle('active', href === current);
+  });
+}, { passive: true });
+
+btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* =============================================
+   MOBILE MENU
+============================================= */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const menuClose  = document.getElementById('menuClose');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+
+menuClose.addEventListener('click', () => {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+  document.body.style.overflow = '';
+});
+
+mobileMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+});
+
+/* =============================================
+   SCROLL REVEAL
+============================================= */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
+
+/* =============================================
+   GALLERY LIGHTBOX
+============================================= */
+const lightbox = document.getElementById('lightbox');
+const lbImg    = document.getElementById('lightboxImg');
+const lbClose  = document.getElementById('lightboxClose');
+const lbPrev   = document.getElementById('lightboxPrev');
+const lbNext   = document.getElementById('lightboxNext');
+
+const galleryItems = Array.from(document.querySelectorAll('.g-item[data-src]'));
+let lbIndex = 0;
+
+function openLightbox(idx) {
+  lbIndex = idx;
+  lbImg.src = galleryItems[idx].dataset.src;
+  lbImg.alt = galleryItems[idx].querySelector('img').alt;
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(() => { lbImg.src = ''; }, 300);
+}
+
+galleryItems.forEach((item, i) => {
+  item.addEventListener('click', () => openLightbox(i));
+});
+
+lbClose.addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+
+lbPrev.addEventListener('click', () => {
+  lbIndex = (lbIndex - 1 + galleryItems.length) % galleryItems.length;
+  lbImg.src = galleryItems[lbIndex].dataset.src;
+});
+
+lbNext.addEventListener('click', () => {
+  lbIndex = (lbIndex + 1) % galleryItems.length;
+  lbImg.src = galleryItems[lbIndex].dataset.src;
+});
+
+document.addEventListener('keydown', e => {
+  if (!lightbox.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') lbPrev.click();
+  if (e.key === 'ArrowRight') lbNext.click();
+});
+
+/* =============================================
+   HERO COUNTER ANIMATION
+============================================= */
+function animateCounter(el, target, duration = 2000) {
+  let start = 0;
+  const step = timestamp => {
+    if (!start) start = timestamp;
+    const progress = Math.min((timestamp - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = target === '∞' ? '∞' : Math.round(eased * parseInt(target));
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+const statObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      document.querySelectorAll('.hero__stat-num').forEach(num => {
+        const val = num.textContent;
+        if (val !== '∞') animateCounter(num, val);
+      });
+      statObserver.disconnect();
+    }
+  });
+}, { threshold: 0.5 });
+
+const statsEl = document.querySelector('.hero__stats');
+if (statsEl) statObserver.observe(statsEl);
+
+/* =============================================
+   SMOOTH ANCHOR SCROLL (offset for fixed nav)
+============================================= */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const offset = target.getBoundingClientRect().top + window.scrollY - 72;
+      window.scrollTo({ top: offset, behavior: 'smooth' });
+    }
+  });
+});
+
+/* =============================================
+   IMAGE ERROR FALLBACK
+============================================= */
+document.querySelectorAll('img').forEach(img => {
+  img.addEventListener('error', function () {
+    this.style.background = 'linear-gradient(135deg,#d6c9b0,#b09a7a)';
+    this.style.objectFit = 'cover';
+  });
+});
+
+/* =============================================
+   NEWSLETTER SUBMIT
+============================================= */
+document.querySelector('.newsletter__btn').addEventListener('click', function () {
+  const input = this.previousElementSibling;
+  if (!input.value || !input.value.includes('@')) {
+    input.style.borderColor = 'var(--terracotta)';
+    input.focus();
+    return;
+  }
+  this.textContent = '✓ Subscribed';
+  this.style.background = 'var(--olive)';
+  input.value = '';
+  input.placeholder = 'You\'re on the list.';
+  setTimeout(() => {
+    this.textContent = 'Follow';
+    this.style.background = '';
+    input.placeholder = 'your@email.com';
+  }, 4000);
+});
+
+/* =============================================
+   PARALLAX HINT — hero image subtle shift
+============================================= */
+const heroBg = document.querySelector('.hero__bg');
+window.addEventListener('scroll', () => {
+  if (window.scrollY < window.innerHeight) {
+    heroBg.style.transform = `translateY(${window.scrollY * 0.28}px)`;
+  }
+}, { passive: true });
+
+</script>
+</body>
+</html>
